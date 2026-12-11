@@ -1,4 +1,4 @@
-FROM rockylinux:9
+FROM rockylinux:10
 
 RUN cat <<EOF > /etc/yum.repos.d/nginx.repo
 [nginx-mainline]
@@ -11,7 +11,6 @@ module_hotfixes=true
 EOF
 
 RUN dnf install -y epel-release && \
-    dnf module enable -y php:8.2 && \
     dnf install -y \
         nginx \
         php-fpm \
